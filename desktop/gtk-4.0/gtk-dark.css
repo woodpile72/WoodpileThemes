@@ -17,5 +17,5 @@ label selection, label selection:focus, label selection:backdrop {
 /* Muffin assigns backdrop to the title node independently of its copied ancestor path. */
 window.background .titlebar label.title:backdrop { color: #6D7580; text-shadow: none; }
 
-/* Active title bars: Erick preferred color. */
+/* Active title bar color. */
 headerbar:not(:backdrop), .titlebar:not(:backdrop), window.background .titlebar:not(:backdrop), window.background headerbar:not(:backdrop) { background-color: #2a4456; background-image: none; }

@@ -1,19 +1,40 @@
 # Woodpile Themes
 
-Woodpile-Dark brings the installed Linux Mint desktop palette to GTK, Cinnamon, Firefox, Chromium, Codex desktop and Codex CLI. The entire desktop theme is in `desktop/`, including Cinnamon and window decorations. They share one selectable theme directory.
+Woodpile Themes — A unified, desktop-first theme suite for Linux and its applications. Consistent styling, traditional desktop conventions and purposeful design.
 
-![Firefox with Woodpile-Dark](screenshots/firefox.png)
+**Woodpile-Dark** pairs a GTK and Cinnamon theme with matching Firefox, Chromium and Codex themes. The desktop palette, controls and window decorations provide the reference for the application themes.
 
-## Install or update
+![Woodpile-Dark in Firefox with a connected tab strip and GTK typography](screenshots/firefox.png)
 
-Run from the repository as the desktop user. The scripts use Python 3.11 or later, GSettings, and an active Cinnamon session. GTK 2 uses the Murrine, pixmap and Adwaita engines supplied on Mint by `gtk2-engines-murrine`, `gtk2-engines-pixbuf` and `gnome-themes-extra`. Install Ubuntu and Ubuntu Mono fonts for matching typography. The optional clipboard helper uses xclip on X11.
+| GTK notebook and controls | Cinnamon menu |
+| --- | --- |
+| ![GTK controls](screenshots/gtk.png) | <img src="screenshots/cinnamon-menu.png" alt="Cinnamon application menu" width="235"> |
+
+[See the full screenshot comparison](screenshots/README.md), including Nemo, Chromium in both theme modes and both Codex interfaces.
+
+## Supported components
+
+These are the versions used for development and verification. Other versions may work. Firefox in particular can change its internal selectors between releases.
+
+| Component | Reference version | Coverage |
+| --- | --- | --- |
+| Linux Mint Cinnamon | Mint 22.3, Cinnamon 6.6.9, Nemo 6.6.3 | Shell, menus, panels, desktop applications and Metacity-compatible window decorations |
+| GTK | 2.24.33, 3.24.41, 4.14.5 | GTK 2, 3 and 4 assets included. Visual comparison used GTK 3 and Nemo. |
+| Firefox | 162.0.1 | Horizontal tabs, browser controls, menus, sidebars and Settings |
+| Chromium | 159.0.8154.58 | Manifest V3 theme for browser and New Tab colors |
+| Codex desktop | ChatGPT Linux package 26.1215.41732 | Native dark appearance import, UI and code fonts, semantic colors |
+| Codex CLI | 0.177.1 | TextMate syntax and diff scopes |
+
+## Installation
+
+Run as your regular desktop user. The scripts require Python 3.11 or newer. The desktop components require a Cinnamon session with GSettings. On Linux Mint, GTK 2 uses the engines in `gtk2-engines-murrine`, `gtk2-engines-pixbuf` and `gnome-themes-extra`. The desktop Codex preset requests Ubuntu and Ubuntu Mono. Its optional X11 clipboard helper requires `xclip`.
 
 ```sh
-./install.sh
-./scripts/check.py --installed
+git clone https://github.com/woodpile72/WoodpileThemes.git
+cd WoodpileThemes
 ```
 
-For a single component use one of the following. The uninstall command accepts the same names. The `codex` option handles both Codex applications.
+**Choose the components you use.** For the complete suite, first launch Firefox and Chromium once to create their profiles, then run `./install.sh`. For individual components, run any of these commands.
 
 ```sh
 ./install.sh gtk
@@ -25,29 +46,33 @@ For a single component use one of the following. The uninstall command accepts t
 ./install.sh codex
 ```
 
-The installer keeps original settings under `~/.local/state/WoodpileThemes` and deploys shared assets under `~/.local/share/WoodpileThemes`. XDG data and state overrides are supported. Retain these directories to preserve rollback. Applications with import dialogs require native interaction on first setup. The initial desktop and Chromium imports have already been performed on the development machine.
+The `codex` option handles both Codex interfaces. Reinstalling updates managed files and retains the original rollback information. Settings are saved under `~/.local/state/WoodpileThemes` and shared files under `~/.local/share/WoodpileThemes`. The installer honors `XDG_STATE_HOME` and `XDG_DATA_HOME`. Keep these directories until you have restored the previous configuration.
 
-### Desktop
+### GTK and Cinnamon
 
-GTK and Cinnamon share the `~/.themes/Woodpile-Dark` link. Installing GTK selects the GTK and window manager themes in Cinnamon and GNOME. Installing Cinnamon selects the shell theme. Either component can be removed while retaining the other. No icons, cursor theme, scale or global fonts are changed. GTK 2, 3, 4, Cinnamon, Metacity, XFWM, Plank, Unity and GNOME Shell resources are retained. Only the Cinnamon desktop was tested. The original binary GTK resource namespaces are internal compatibility identifiers. The editable GTK 3 and 4 entry points import their local CSS and use local artwork.
+The two components share `~/.themes/Woodpile-Dark`. GTK installation selects the GTK and window decoration themes in Cinnamon and GNOME. Cinnamon installation selects the shell theme. Either can be removed while keeping the other. The installer leaves icon, cursor, font and scale preferences alone.
 
 ### Firefox
 
-The installer reads the unique installation default from `~/.mozilla/firefox/installs.ini`. For another profile set `WOODPILE_FIREFOX_PROFILE` to the absolute profile path for both operations. A private profile backup named `.Woodpile-Dark-backup` holds original customization files and the relevant preference. Tagged imports replace the previous project's imports without stacking two themes. Existing rules, including hiding the one-tab strip, remain in place. The installer enables `toolkit.legacyUserProfileCustomizations.stylesheets` only when needed.
+The installer looks for a unique default in `~/.mozilla/firefox/installs.ini`. To target a different profile, set `WOODPILE_FIREFOX_PROFILE` to its absolute directory for installation, verification and removal.
 
-Quit and reopen Firefox to load changes. Tab, bookmark and address labels use the GTK system font supplied by Firefox, including its size and weight. The Codex font tokens do not override Firefox. If the profile overrides display scaling, the installer compares it with Cinnamon’s display scale and adjusts ordinary labels relative to the system font. Rerun `./install.sh firefox` if you change either display scale. Desktop font changes need no rebuild. Image themes no longer add inherited text shadows. The horizontal notebook continues into the navigation bar. Tab group, container, private and keyboard indicators remain present. Firefox draws its own close, maximize and minimize buttons in client-decorated windows using the original 1× and 2× GTK images. Window-manager frames use the desktop theme. The separate userContent stylesheet is URL-restricted to Settings. Websites receive no rules. Vertical tab layout, protected shadow controls, native dialogs and internal pages can differ. Forced colors bypass the appearance modules.
+Original customization files and the stylesheet preference are saved in `.Woodpile-Dark-backup` inside the profile. The installer adds tagged imports and enables `toolkit.legacyUserProfileCustomizations.stylesheets` if necessary. Existing user rules remain in place. **Fully quit and reopen Firefox** to load changes.
+
+The browser uses GTK typography. If Firefox overrides display scaling, the installer compensates for the difference between the browser and Cinnamon scales. Rerun `./install.sh firefox` after changing display scaling. The separate content stylesheet is restricted to Firefox Settings and does not style websites.
 
 ### Chromium
 
-The [manifest](chromium/manifest.json) contains only theme colors. The installer records the profile and former theme. On a closed profile it requests loading via Chromium's extension switch. For a running browser, open `chrome://extensions`, temporarily enable Developer mode and choose **Load unpacked**. Select `~/.local/share/WoodpileThemes/chromium`, then restore the prior Developer mode setting. Reload the unpacked theme after changing colors if Chromium uses its cached theme pack.
+The installer records the former theme and selects the last-used Chromium profile. Set `WOODPILE_CHROMIUM_PROFILE` to a profile directory name such as `Profile 2` to override it. Profiles are located under `$XDG_CONFIG_HOME/chromium` or `~/.config/chromium`.
 
-The [Chromium theme format](https://developer.chrome.com/docs/extensions/develop/ui/themes) and [color table](https://chromium.googlesource.com/chromium/src/+/main/chrome/browser/themes/browser_theme_pack.cc) cover window frames, background tabs, toolbar, text, icons, omnibox and New Tab colors. Chromium derives the active tab surface from the toolbar. Its menus, contrast adjustments, address-field capsule, corner radii, focus outline, spacing and tab silhouette remain application-controlled. The GTK option follows system widgets and the native palette, while the extension reproduces the active and inactive frame colors more closely. They are alternative modes. The extension keeps Chromium's private-window handling.
+If Chromium is closed, the script requests loading the unpacked theme at startup. If Chromium is running or the startup switch is unavailable, open `chrome://extensions`, enable Developer mode, choose **Load unpacked**, and select `~/.local/share/WoodpileThemes/chromium` or the path printed by the installer. Restore your previous Developer mode setting afterward. Reload the unpacked theme if an update is cached.
+
+![Chromium with Woodpile-Dark](screenshots/chromium.png)
 
 ### Codex desktop
 
-The [share string](codex/desktop/Woodpile-Dark.txt) is a single line beginning with `codex-theme-v1:`. In Settings → Appearance select Dark, use **Import theme**, paste the full line and confirm. The native share format has no custom name field. The preset can read **Nord** because that is the built-in syntax palette. The custom surface, ink, accent, contrast, opaque windows, Ubuntu UI and content fonts, Ubuntu Mono code font and semantic colors are carried separately. Custom widget CSS, radii, padding, exact font sizes and arbitrary code palettes are not part of the import format. No application packages are edited.
+Before importing, note your color mode and use **Copy theme** in Settings → Appearance for the original dark theme. Save that string for rollback. Then choose Dark → **Import theme** and paste the complete [Woodpile-Dark share string](codex/desktop/Woodpile-Dark.txt).
 
-For another machine, note the original color mode and use **Copy theme** on the original dark appearance first. The following example assumes System mode. Substitute dark or light if appropriate. Clipboard commands replace clipboard text when copying or restoring.
+The optional helper can save and copy these strings. Substitute `light` or `dark` if your original mode differs. The copy and restore commands replace your clipboard text.
 
 ```sh
 ./scripts/codex-share.py save --mode system
@@ -58,20 +83,42 @@ For another machine, note the original color mode and use **Copy theme** on the 
 
 ### Codex CLI
 
-The [TextMate theme](codex/cli/Woodpile-Dark.tmTheme) is installed under `$CODEX_HOME/themes`, defaulting to `~/.codex/themes`. The installer edits only the theme value under `[tui]` in config.toml. Open a new CLI session and run `/theme` to see the active custom theme. The CLI and terminal retain control of the interface, ANSI palette and diff line backgrounds. TextMate scopes supply syntax and diff token colors. A terminal with NO_COLOR enabled suppresses highlighting.
+The installer places [Woodpile-Dark.tmTheme](codex/cli/Woodpile-Dark.tmTheme) under `$CODEX_HOME/themes`, using `~/.codex` by default. It updates the `theme` entry under `[tui]` in `config.toml`. Open a new CLI session and run `/theme` to confirm the selection.
 
-## Restore
+![Woodpile-Dark in the Codex CLI syntax preview](screenshots/codex-cli.png)
 
-1. In Chromium Settings → Appearance select the previous theme. On the development machine this was **Use GTK**. The installer retains the manifest while it is active.
-2. Run `./scripts/codex-share.py restore`, import the clipboard as the dark theme in Appearance and return to the recorded mode. The initial backup is the default ChatGPT dark appearance with System mode.
-3. Run `./uninstall.sh`. If the installer enabled Firefox stylesheet loading, close that profile before restoring the preference. Reopen Firefox afterward. Desktop settings and the CLI theme are restored only if still set to Woodpile-Dark. The CLI’s original value here was `base16-eighties-dark`. Uninstall removes tagged Firefox imports and restores their predecessors, preserving later unrelated edits. It archives the managed Firefox files locally.
+## Uninstallation
 
-Chromium and Codex desktop own their native selections. Their uninstall steps use the supported settings interfaces. The scripts do not rewrite live Chromium preferences or private Codex storage.
+For individual removal, use the same component names with `./uninstall.sh`, for example `./uninstall.sh firefox`. For a full removal, follow the steps below.
 
-## Maintain the palette
+1. In Chromium Settings → Appearance, restore your previous theme or **Use GTK**. The uninstaller keeps the manifest if it is still active.
+2. In Codex desktop, import your saved dark theme and restore your previous color mode. If you used the helper, run `./scripts/codex-share.py restore` to put the original theme on the clipboard.
+3. Close Firefox before restoring its stylesheet preference. Run `./uninstall.sh` and reopen Firefox.
 
-Edit [design/tokens.json](design/tokens.json) and run `python3 scripts/build.py` followed by `./scripts/check.py`. Reinstall to deploy. Keep design/baseline.json as the original literal map. The generator produces browser CSS, title-button data, Settings rules, the Chromium manifest, both Codex formats and a staged desktop tree in build/Woodpile-Dark. The unmodified baseline copies the source desktop byte for byte.
+The scripts restore desktop settings and the CLI selection only when Woodpile-Dark is still selected. The Firefox uninstaller removes tagged imports, restores earlier managed imports and archives the removed files locally. Chromium and Codex desktop use their native interfaces for theme selection.
 
-The original GTK notebook uses 1px top corners and 2px by 10px padding. Entries have 3px radii, a dark border and a blue inset focus line. The shell retains its original #5294e2 accent and #252a35 panel artwork while GTK 3 selection uses #3b5f78. This distinction preserves the inherited desktop. Matching color literals in desktop text and SVG files follow the palette. Compiled resources, fixed raster colors, geometry in GTK selectors and platform-owned controls need separate work for a redesign. For shared changes edit the source value behind an alias, such as view for entry. Firefox modules outside generated files can be edited directly. Use firefox/settings.in for Settings rules.
+## Known limitations
 
-See [visual checks](screenshots/README.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
+- Firefox controls its vertical tab layout, protected widgets and some internal pages. Forced colors bypass visual overrides.
+- Chromium's [theme API](https://developer.chrome.com/docs/extensions/develop/ui/themes) exposes a [set of color keys](https://chromium.googlesource.com/chromium/src/+/main/chrome/browser/themes/browser_theme_pack.cc). Chromium controls tab shape, corner radii, padding, menus and contrast adjustments. Its GTK integration and the extension are alternative modes.
+- Codex desktop can display **Nord** because its share format identifies a built-in code preset. Custom widget geometry and arbitrary syntax palettes are unavailable. The CLI and terminal control diff line backgrounds, terminal colors and the surrounding interface. `NO_COLOR` suppresses highlighting.
+- The desktop tree also contains XFWM, Plank, Unity and GNOME Shell resources. These have not been tested outside Cinnamon.
+
+## Development and verification
+
+Edit [design/tokens.json](design/tokens.json). Keep [design/baseline.json](design/baseline.json) as the original color map. Build and check generated files without installing them.
+
+```sh
+python3 scripts/build.py
+./scripts/check.py
+```
+
+The generator stages the desktop tree under `build/` and writes Firefox tokens, title buttons and Settings rules, the Chromium manifest and both Codex formats. Edit `firefox/settings.in` for the Settings rules. Raster artwork, binary resources and GTK geometry need separate changes. Reinstall affected components to deploy an update.
+
+After a complete installation, `./scripts/check.py --installed` checks the local files and selections. Use the desktop clipboard verification step above to compare a fresh Codex export.
+
+## Licensing and attribution
+
+Woodpile-Dark derives from the Arc-Dark-Focus customization of [Arc Theme](https://github.com/jnsh/arc-theme), by horst3180 and Joonas Henriksson. The desktop artwork and Firefox title-button images retain the upstream [GPL v3 or later](LICENSES/GPL-3) terms. The GNOME Shell stylesheet carries a separate [LGPL 2.1](LICENSES/LGPL-2.1) notice for Red Hat and Intel.
+
+See [third-party notices](THIRD_PARTY_NOTICES.md) and the [distribution copyright record](LICENSES/arc-theme.copyright). No separate license has been selected for the original project contributions.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Check generated artifacts. Use --installed for read-only Linux desktop checks."""
-import argparse, json, os, plistlib, re, subprocess, tomllib, configparser, filecmp
+import argparse, json, os, plistlib, re, subprocess, tomllib, configparser
 from pathlib import Path
 
 repo = Path(__file__).resolve().parents[1]
@@ -77,11 +77,14 @@ if args.installed:
     ini = configparser.ConfigParser(interpolation=None)
     base = home / ".mozilla/firefox"
     ini.read(base / "installs.ini")
-    profile = Path(
-        os.environ.get(
-            "WOODPILE_FIREFOX_PROFILE", base / ini[ini.sections()[0]]["Default"]
-        )
-    )
+    override = os.environ.get("WOODPILE_FIREFOX_PROFILE")
+    if override:
+        profile = Path(override).expanduser().resolve()
+    else:
+        paths = {base / ini[s]["Default"] for s in ini if ini.has_option(s, "Default")}
+        if len(paths) != 1:
+            sys.exit("Specify WOODPILE_FIREFOX_PROFILE to check this installation.")
+        profile = paths.pop()
     for f in ["userChrome.css", "userContent.css"]:
         check(
             (profile / "chrome" / f).read_text().count(f'@import url("{name}/{f}")')
@@ -116,9 +119,8 @@ if args.installed:
         "Firefox stylesheet preference",
     )
     profile = read(state / "chromium.json")["profile"]
-    active = read(home / ".config/chromium" / profile / "Preferences")["extensions"][
-        "theme"
-    ]
+    base = Path(os.environ.get("XDG_CONFIG_HOME", home / ".config")) / "chromium"
+    active = read(base / profile / "Preferences")["extensions"]["theme"]
     check(
         active.get("id")
         and active.get("pack")

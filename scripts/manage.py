@@ -170,13 +170,16 @@ def cli(record):
 
 
 def chromium(record):
-    base = home / ".config/chromium"
+    base = Path(os.environ.get("XDG_CONFIG_HOME", home / ".config")) / "chromium"
     if install:
         local = json.loads((base / "Local State").read_text())["profile"]
         profile = (
-            local.get("last_used")
+            os.environ.get("WOODPILE_CHROMIUM_PROFILE")
+            or local.get("last_used")
             or (local.get("last_active_profiles") or ["Default"])[0]
         )
+        if profile in (".", "..") or Path(profile).name != profile:
+            sys.exit("WOODPILE_CHROMIUM_PROFILE must be a profile folder name.")
         prefs = json.loads((base / profile / "Preferences").read_text())
         current = prefs.get("extensions", {}).get("theme", {})
         if record.exists() and json.loads(record.read_text())["profile"] != profile:

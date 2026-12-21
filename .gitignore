@@ -1,3 +1,46 @@
+# Generated desktop staging tree and local test output
 /build/
+/dist/
+/work/
+*.zip
+*.tar.gz
+
+# Browser caches, profile state and installer snapshots
+**/Cached Theme*.pak
+**/.Woodpile-Dark-*
+**/profile-scale.css
+**/prefs.js
+**/user.js
+**/profiles.ini
+**/installs.ini
+**/Local State
+**/Preferences
+**/Secure Preferences
+*.sqlite*
+*.log
+
+# User configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+auth.json
+config.toml
+/.codex/
+
+# Python, editors and desktop metadata
 __pycache__/
-*.pyc
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.idea/
+.vscode/
+*.swp
+*.bak
+*~
+.DS_Store
+Thumbs.db
