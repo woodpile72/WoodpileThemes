@@ -2,13 +2,13 @@
 
 The desktop baseline came from Linux Mint 22.3 Cinnamon. The Cinnamon crops and Codex Settings capture are from the live desktop. The native widgets and Chromium used a separate X11 display at 1×. Firefox used the profile’s 1.7× scale and the Arc dark image theme on that display. Window-manager decorations and final 2× spacing can differ. All images are actual interface captures.
 
-## GTK and Nemo
+## GTK and Velocity
 
 The notebook page meets the tab border with no floating gap. The native header uses the blue-gray active window color.
 
 ![GTK 3 header, notebook, entry and switch](gtk.png)
 
-![Nemo tab strip](nemo.png)
+![Velocity 0.8.22 showing the WoodpileThemes project with the desktop folder selected](velocity.png)
 
 ## Cinnamon
 

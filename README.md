@@ -10,7 +10,7 @@ Woodpile Themes — A unified, desktop-first theme suite for Linux and its appli
 | --- | --- |
 | ![GTK controls](screenshots/gtk.png) | <img src="screenshots/cinnamon-menu.png" alt="Cinnamon application menu" width="235"> |
 
-[See the full screenshot comparison](screenshots/README.md), including Nemo, Chromium in both theme modes and both Codex interfaces.
+[See the full screenshot comparison](screenshots/README.md), including Velocity, Chromium in both theme modes and both Codex interfaces.
 
 ## Supported components
 
