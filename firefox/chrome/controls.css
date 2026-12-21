@@ -79,10 +79,14 @@
     panel, dialog, tooltip, .urlbarView, .tab-label, .tab-group-label,
     .toolbarbutton-text, .menu-text, .menu-iconic-text, .urlbar-input,
     .findbar-textbox, .subviewbutton, .ctrlTab-preview, #ctrlTab-showAll) {
-  font-family: var(--woodpile-ui-font) !important;
   text-shadow: none !important;
 }
+/* Use Firefox's GTK system font for ordinary labels. Keep emphasis on
+   headings, indicators and highlighted matches under Firefox's control. */
 :is(.tab-label, #PersonalToolbar .toolbarbutton-text, .urlbar-input) {
-  font-weight: 500 !important;
-  font-stretch: normal !important;
+  font: message-box !important;
+}
+:is(.tab-label, #PersonalToolbar .toolbarbutton-text, .urlbar-input,
+    .menu-text, .menu-iconic-text, .subviewbutton, .findbar-textbox) {
+  font-size: var(--woodpile-label-size, 1rem) !important;
 }

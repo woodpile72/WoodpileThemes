@@ -52,7 +52,8 @@ check(
 )
 for f in (repo / "firefox").glob("*.css"):
     for ref in re.findall(r'@import url\("([^"]+)"\)', f.read_text()):
-        check((f.parent / ref).is_file(), ref)
+        if ref != "chrome/profile-scale.css":  # Generated per profile during installation
+            check((f.parent / ref).is_file(), ref)
 if args.installed:
     for component in ["gtk", "cinnamon"]:
         for schema, key, _ in read(state / (component + ".json")):
@@ -94,6 +95,14 @@ if args.installed:
             for p in (repo / "firefox").rglob("*.css")
         ),
         "Firefox files",
+    )
+    import sys
+    sys.path.insert(0, str(repo / "firefox"))
+    from desktop_scale import scale_css
+    check(
+        (profile / "chrome" / name / "chrome/profile-scale.css").read_text()
+        == scale_css(profile),
+        "Firefox desktop scale compensation",
     )
     preftext = "\n".join(
         p.read_text() for p in [profile / "prefs.js", profile / "user.js"] if p.exists()

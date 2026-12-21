@@ -20,7 +20,7 @@ The menu uses the retained shell artwork. The panel uses its own darker backgrou
 
 ## Firefox 162.0.1
 
-Nova was enabled in a test profile with compact density. The live profile remained open during the typography update. The Settings field and tab borders follow GTK. A full Firefox restart is required to see the installed imports in the original session.
+Nova was enabled in a test profile with compact density. The live profile remained open during the typography update. The Settings field and tab borders follow GTK. Ordinary labels use Firefox’s GTK system font with display-scale compensation. This capture used Cinnamon’s 2× display scale, 1.2× text setting and the Firefox profile’s 1.7× override. A full Firefox restart is required to see the installed imports in the original session.
 
 ![Firefox Settings](firefox.png)
 

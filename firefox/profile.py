@@ -1,6 +1,7 @@
 """Woodpile-Dark | Manage tagged imports without changing unrelated preferences."""
 
 from pathlib import Path
+from desktop_scale import scale_css
 from contextlib import nullcontext
 import argparse, configparser, os, re, shutil, tempfile, fcntl
 
@@ -93,6 +94,7 @@ if args.action == "install":
         *(src / "chrome").glob("*.css"),
     ]:
         write(target / p.relative_to(src), p.read_bytes())
+    write(target / "chrome/profile-scale.css", scale_css(profile).encode())
     for p in files[:2]:
         prepend(p)
     user = read(files[2])

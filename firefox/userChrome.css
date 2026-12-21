@@ -1,5 +1,6 @@
 /* Woodpile-Dark | Firefox browser chrome only */
 @import url("chrome/tokens.css");
+@import url("chrome/profile-scale.css") (forced-colors: none);
 @import url("chrome/controls.css") (forced-colors: none);
 @import url("chrome/toolbars.css") (forced-colors: none);
 @import url("chrome/tabs.css") (forced-colors: none);
