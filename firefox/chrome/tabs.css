@@ -22,7 +22,7 @@
 }
 #TabsToolbar .tabbrowser-tab {
   padding-inline: 0 !important;
-  color: var(--woodpile-tab-fg) !important;
+  color: var(--woodpile-close) !important;
 }
 #TabsToolbar .tab-background {
   margin: 0 !important;

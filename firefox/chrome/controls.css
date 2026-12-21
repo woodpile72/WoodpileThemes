@@ -69,3 +69,20 @@
 :is(.checkbox-check,.radio-check,input[type="radio"],input[type="checkbox"]) {
   accent-color: var(--woodpile-selected) !important;
 }
+
+/* A frame image enables Firefox's inherited text shadow even on a flat
+   toolbar. Clear it at the source, including the bright-text variant. */
+:root, :root[lwtheme-image], :root[lwtheme-image][lwtheme-brighttext] {
+  text-shadow: none !important;
+}
+:is(#navigator-toolbox, #sidebar-box, #sidebar-main, findbar, menupopup,
+    panel, dialog, tooltip, .urlbarView, .tab-label, .tab-group-label,
+    .toolbarbutton-text, .menu-text, .menu-iconic-text, .urlbar-input,
+    .findbar-textbox, .subviewbutton, .ctrlTab-preview, #ctrlTab-showAll) {
+  font-family: var(--woodpile-ui-font) !important;
+  text-shadow: none !important;
+}
+:is(.tab-label, #PersonalToolbar .toolbarbutton-text, .urlbar-input) {
+  font-weight: 500 !important;
+  font-stretch: normal !important;
+}
