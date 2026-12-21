@@ -1,5 +1,7 @@
 # Third-party notices
 
+Woodpile’s original contributions are licensed under [GPL-3.0-or-later](LICENSE). Third-party material retains its existing copyright notices and license terms, including the separate GNOME Shell notice below.
+
 ## Desktop and Firefox title buttons
 
 Woodpile-Dark is derived from the locally installed Arc-Dark-Focus customization of [Arc Theme](https://github.com/jnsh/arc-theme). The original local installation is separate and unchanged. Woodpile retains the CSS, artwork and decoration author credits. The imported tree includes local color and focus changes that predate this project. Woodpile renamed the theme metadata, generated browser title-button CSS from its GTK assets and added shared token substitution on 2026-12-21.

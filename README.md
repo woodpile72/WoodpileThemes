@@ -119,6 +119,8 @@ After a complete installation, `./scripts/check.py --installed` checks the local
 
 ## Licensing and attribution
 
+Woodpile’s original contributions are licensed under the [GNU General Public License](LICENSE), version 3 or, at your option, any later version published by the Free Software Foundation (**GPL-3.0-or-later**). This covers the original theme customizations, design tokens, browser and Codex integrations, scripts and documentation.
+
 Woodpile-Dark derives from the Arc-Dark-Focus customization of [Arc Theme](https://github.com/jnsh/arc-theme), by horst3180 and Joonas Henriksson. The desktop artwork and Firefox title-button images retain the upstream [GPL v3 or later](LICENSES/GPL-3) terms. The GNOME Shell stylesheet carries a separate [LGPL 2.1](LICENSES/LGPL-2.1) notice for Red Hat and Intel.
 
-See [third-party notices](THIRD_PARTY_NOTICES.md) and the [distribution copyright record](LICENSES/arc-theme.copyright). No separate license has been selected for the original project contributions.
+See [third-party notices](THIRD_PARTY_NOTICES.md) and the [distribution copyright record](LICENSES/arc-theme.copyright).
