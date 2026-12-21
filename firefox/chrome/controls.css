@@ -1,0 +1,71 @@
+/* Woodpile-Dark | Shared controls and browser dialogs */
+:root {
+  --button-border-radius: var(--woodpile-radius) !important;
+  --button-background-color: var(--woodpile-button) !important;
+  --button-background-color-hover: var(--woodpile-hover) !important;
+  --button-background-color-active: var(--woodpile-selected) !important;
+  --button-background-color-primary: var(--woodpile-selected) !important;
+  --button-text-color-primary: var(--woodpile-on-selected) !important;
+  --button-border-color: var(--woodpile-edge) !important;
+  --focus-outline-color: var(--woodpile-focus) !important;
+  --focus-outline-width: 1px !important;
+  --input-border-radius: var(--woodpile-radius) !important;
+  --input-background-color: var(--woodpile-entry) !important;
+  --input-border-color: var(--woodpile-edge) !important;
+  --input-color: var(--woodpile-fg) !important;
+  --checkbox-border-radius: 2px !important;
+  --checkbox-checked-background-color: var(--woodpile-selected) !important;
+  --radio-checked-background-color: var(--woodpile-selected) !important;
+  --toggle-background-color-pressed: var(--woodpile-selected) !important;
+  --sidebar-background-color: var(--woodpile-sidebar) !important;
+  --sidebar-text-color: var(--woodpile-fg) !important;
+  --sidebar-border-color: var(--woodpile-edge) !important;
+  accent-color: var(--woodpile-selected);
+}
+::selection { background: var(--woodpile-selected) !important; color: var(--woodpile-on-selected) !important; }
+:is(dialog, .dialogBox, #sidebar-box, #sidebar-main, #sidebar-header, findbar, panelview) {
+  background-color: var(--woodpile-surface) !important;
+  color: var(--woodpile-fg) !important;
+  border-color: var(--woodpile-edge) !important;
+}
+#sidebar-box, #sidebar-main, #sidebar-header { background-color: var(--woodpile-sidebar) !important; }
+:is(panelview, .panel-subview-body, #sidebar, #sidebar-main, .urlbarView-results, menupopup, tree) {
+  scrollbar-color: var(--woodpile-thumb) transparent !important;
+  scrollbar-width: thin;
+}
+.dialogBox, dialog { border-radius: var(--woodpile-radius) !important; }
+:is(dialog, .dialogBox, .panel-footer) button:not(.close-icon,.toolbarbutton-1,[type="icon"]) {
+  border-radius: var(--woodpile-radius) !important;
+  padding: var(--woodpile-button-padding) !important;
+  min-height: 28px !important;
+}
+:is(dialog, .dialogBox, panelview, #sidebar-box, findbar) :is(textbox,input[type="text"],input[type="search"],input[type="password"],textarea),
+.findbar-textbox {
+  background: var(--woodpile-entry) !important;
+  color: var(--woodpile-fg) !important;
+  border: 1px solid var(--woodpile-edge) !important;
+  border-radius: var(--woodpile-radius) !important;
+  padding: var(--woodpile-entry-padding) !important;
+  min-height: 28px !important;
+}
+:is(dialog, .dialogBox, panelview, #sidebar-box, findbar) :is(textbox,input:not([type="checkbox"],[type="radio"]),textarea):focus,
+.findbar-textbox:focus {
+  outline: none !important;
+  box-shadow: inset 0 0 0 1px var(--woodpile-focus) !important;
+}
+:is(#navigator-toolbox, panel, menupopup, dialog, .dialogBox, findbar, #sidebar-box, #sidebar-main) {
+  color-scheme: dark !important;
+  --text-color: var(--woodpile-fg) !important;
+  --text-color-deemphasized: var(--woodpile-close) !important;
+  --button-text-color: var(--woodpile-fg) !important;
+  --button-text-color-hover: var(--woodpile-fg) !important;
+  --button-text-color-active: var(--woodpile-on-selected) !important;
+  --input-search-border-radius: var(--woodpile-radius) !important;
+  --checkbox-size: 16px !important;
+}
+:is(dialog, .dialogBox) button:not([disabled],[default="true"],.primary,.danger,.destructive,.close-icon) {
+  color: var(--woodpile-fg) !important;
+}
+:is(.checkbox-check,.radio-check,input[type="radio"],input[type="checkbox"]) {
+  accent-color: var(--woodpile-selected) !important;
+}

@@ -1,0 +1,66 @@
+/* Woodpile-Dark | Square menus, GTK popovers and completion rows */
+:is(panel,menupopup,panelview,.urlbarView) {
+  --panel-background: var(--woodpile-menu) !important;
+  --panel-color: var(--woodpile-fg) !important;
+  --panel-border-color: var(--woodpile-edge) !important;
+  --panel-border-radius: var(--woodpile-radius) !important;
+  --panel-separator-color: var(--woodpile-edge) !important;
+  --panel-item-hover-bgcolor: var(--woodpile-selected) !important;
+  --panel-item-active-bgcolor: var(--woodpile-selected) !important;
+  --panel-item-border-radius: 0px !important;
+  --panel-subview-body-padding: 2px !important;
+  --arrowpanel-background: var(--woodpile-menu) !important;
+  --arrowpanel-color: var(--woodpile-fg) !important;
+  --arrowpanel-border-color: var(--woodpile-edge) !important;
+}
+menupopup {
+  --panel-border-radius: 0px !important;
+  --panel-padding: 0px !important;
+}
+menupopup > :is(menu,menuitem), .subviewbutton:not(.toolbarbutton-1) {
+  border-radius: 0 !important;
+  padding-block: var(--woodpile-menu-padding) !important;
+  margin-block: 0 !important;
+  min-height: 26px !important;
+}
+:is(menu,menuitem)[_moz-menuactive="true"]:not([disabled]),
+.subviewbutton:not([disabled]):is(:hover,:active,[open]), #PersonalToolbar .bookmark-item:not([disabled]):is(:hover,[open]) {
+  background-color: var(--woodpile-selected) !important;
+  color: var(--woodpile-on-selected) !important;
+}
+menupopup > :is(menu,menuitem)[disabled="true"] { color: var(--woodpile-disabled) !important; }
+menuseparator, toolbarseparator { border-color: var(--woodpile-edge) !important; margin-block: 2px !important; }
+.urlbarView {
+  --urlbarview-row-border-radius: 0px !important;
+  --urlbarview-row-padding-block: var(--woodpile-menu-padding) !important;
+  --urlbarview-row-gutter: 1px !important;
+  --urlbarview-background-color-selected: var(--woodpile-selected) !important;
+  --urlbarview-background-color-hover: var(--woodpile-selected) !important;
+  --urlbarview-color-selected: var(--woodpile-on-selected) !important;
+}
+.urlbarView-background { background-color: var(--woodpile-menu) !important; border-color: var(--woodpile-edge) !important; }
+.urlbarView-row:is([selected],:hover) > .urlbarView-row-inner {
+  color: var(--woodpile-on-selected) !important;
+  background-color: var(--woodpile-selected) !important;
+  border-radius: 0 !important;
+}
+tooltip {
+  appearance: none !important;
+  background: var(--woodpile-tip) !important;
+  color: var(--woodpile-tip-fg) !important;
+  padding: 4px !important;
+  border: 0 !important;
+  border-radius: 2px !important;
+}
+#PanelUI-fxa-menu-sign-in-promo, #appMenu-fxa-sign-in-promo {
+  background: var(--woodpile-view) !important;
+  color: var(--woodpile-fg) !important;
+  border-radius: var(--woodpile-radius) !important;
+}
+#tab-preview-panel, #tab-preview-panel .tab-preview-content-main {
+  background-color: var(--woodpile-menu) !important;
+  color: var(--woodpile-fg) !important;
+  --panel-background: var(--woodpile-menu) !important;
+  --panel-color: var(--woodpile-fg) !important;
+}
+#tab-preview-panel { --border-radius-medium: var(--woodpile-radius) !important; }

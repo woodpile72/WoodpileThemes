@@ -1,0 +1,44 @@
+/* Woodpile-Dark | Firefox Settings, generated from settings.in and GTK 3 */
+@-moz-document url("about:preferences"), url-prefix("about:preferences#"), url("about:settings"), url-prefix("about:settings#") {
+  :root {
+    color-scheme: dark !important;
+    --background-color-canvas: #383C4A !important;
+    --background-color-box: #404552 !important;
+    --text-color: #D3DAE3 !important;
+    --button-background-color: #444a58 !important;
+    --button-background-color-hover: #505666 !important;
+    --button-background-color-active: #3B5F78 !important;
+    --button-background-color-primary: #3B5F78 !important;
+    --button-text-color-primary: #FFFFFF !important;
+    --button-border-radius: 3px !important;
+    --button-border-color: #2b2e39 !important;
+    --input-border-radius: 3px !important;
+    --input-search-border-radius: 3px !important;
+    --input-background-color: #404552 !important;
+    --input-border-color: #2b2e39 !important;
+    --focus-outline-color: #7fa9c7 !important;
+    --toggle-background-color-pressed: #3B5F78 !important;
+    --checkbox-size: 16px !important;
+    accent-color: #3B5F78 !important;
+  }
+  :is(:root, moz-page-nav, moz-page-nav-button, #categories, #categories > *, moz-card, setting-group, moz-button) {
+    --page-nav-button-border-radius: 3px !important;
+    --page-nav-button-border-radius-focused: 3px !important;
+    --page-nav-button-padding: 6px 10px !important;
+    --card-border-radius: 3px !important;
+    --button-border-radius: 3px !important;
+    --border-radius-large: 3px !important;
+    --border-radius-xlarge: 3px !important;
+  }
+  #categories > .category { border-radius: 3px !important; }
+  #searchInput, input:is([type="text"],[type="search"],[type="number"],[type="password"]) {
+    border-radius: 3px !important;
+    color: #D3DAE3 !important;
+    background-color: #404552 !important;
+    border: 1px solid #2b2e39 !important;
+  }
+  #searchInput:focus-within, input:is([type="text"],[type="search"],[type="number"],[type="password"]):focus {
+    outline: 1px solid #7fa9c7 !important;
+    outline-offset: -2px !important;
+  }
+}

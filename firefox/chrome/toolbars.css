@@ -1,0 +1,62 @@
+/* Woodpile-Dark | GTK primary toolbar and entry */
+:root, #navigator-toolbox {
+  --toolbar-bgcolor: var(--woodpile-view) !important;
+  --toolbar-color: var(--woodpile-fg) !important;
+  --toolbarbutton-border-radius: var(--woodpile-radius) !important;
+  --toolbarbutton-hover-background: var(--woodpile-hover) !important;
+  --toolbarbutton-active-background: var(--woodpile-selected) !important;
+  --toolbarbutton-background-color-hover: var(--woodpile-hover) !important;
+  --toolbarbutton-background-color-active: var(--woodpile-selected) !important;
+  --toolbarbutton-icon-fill: currentColor !important;
+  --toolbar-field-background-color: var(--woodpile-entry) !important;
+  --toolbar-field-background-color-focus: var(--woodpile-entry) !important;
+  --toolbar-field-color: var(--woodpile-fg) !important;
+  --toolbar-field-color-focus: var(--woodpile-fg) !important;
+  --toolbar-field-border-color: var(--woodpile-edge) !important;
+  --toolbar-field-border-color-focus: var(--woodpile-focus) !important;
+  --toolbox-border-bottom-color: var(--woodpile-edge) !important;
+}
+#navigator-toolbox, #nav-bar, #PersonalToolbar, #toolbar-menubar {
+  background: var(--woodpile-toolbar) !important;
+  color: var(--woodpile-fg) !important;
+  border-color: var(--woodpile-edge) !important;
+  box-shadow: none !important;
+}
+/* Continue the selected notebook page when tabs are present. */
+:root:not([vertical-tabs]) #navigator-toolbox:has(#TabsToolbar .tabbrowser-tab:not([hidden]) ~ .tabbrowser-tab:not([hidden])) #nav-bar {
+  background: var(--woodpile-view) !important;
+  border-top: 0 !important;
+}
+#navigator-toolbox :is(.toolbarbutton-1,.bookmark-item) {
+  --toolbarbutton-border-radius: var(--woodpile-radius) !important;
+}
+#navigator-toolbox :is(.toolbarbutton-icon,.toolbarbutton-badge-stack,.bookmark-item),
+:is(.urlbar-page-action,.urlbar-icon-wrapper,#identity-icon-box,#tracking-protection-icon-container,#urlbar-searchmode-switcher,.findbar-button) {
+  border-radius: var(--woodpile-radius) !important;
+}
+#navigator-toolbox .toolbarbutton-1:not([disabled]):is([open],[checked="true"],:active) > :is(.toolbarbutton-icon,.toolbarbutton-badge-stack) {
+  background-color: var(--woodpile-selected) !important;
+  color: var(--woodpile-on-selected) !important;
+}
+:is(.urlbar,#searchbar,.urlbarView) {
+  --urlbar-border-radius: var(--woodpile-radius) !important;
+  --urlbarview-border-radius: var(--woodpile-radius) !important;
+  --urlbar-background-border-radius: var(--woodpile-radius) !important;
+  --urlbar-background-border-top-radius-open: var(--woodpile-radius) !important;
+  --urlbar-background-box-shadow-open: var(--woodpile-shadow) !important;
+  --urlbar-background-border-focused: 1px solid var(--woodpile-edge) !important;
+  --urlbar-background-outline-focused: none !important;
+  --urlbar-input-container-outline-open-focused: none !important;
+}
+.urlbar-background, .urlbar-input-container, #searchbar {
+  border-radius: var(--woodpile-radius) !important;
+}
+.urlbar-background, #searchbar {
+  background: var(--woodpile-entry) !important;
+  border: 1px solid var(--woodpile-edge) !important;
+}
+.urlbar[focused] .urlbar-input-container, #searchbar:focus-within {
+  outline: 1px solid var(--woodpile-focus) !important;
+  outline-offset: -2px !important;
+}
+:root { --chrome-content-separator-color: var(--woodpile-edge) !important; }

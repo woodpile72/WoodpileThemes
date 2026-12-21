@@ -1,0 +1,100 @@
+{
+  "manifest_version": 3,
+  "name": "Woodpile-Dark",
+  "version": "1.0.0",
+  "description": "Woodpile Themes for Linux desktops",
+  "theme": {
+    "colors": {
+      "frame": [
+        42,
+        68,
+        86
+      ],
+      "frame_inactive": [
+        36,
+        40,
+        46
+      ],
+      "background_tab": [
+        42,
+        68,
+        86
+      ],
+      "background_tab_inactive": [
+        36,
+        40,
+        46
+      ],
+      "tab_background_text": [
+        157,
+        163,
+        173
+      ],
+      "tab_background_text_inactive": [
+        109,
+        117,
+        128
+      ],
+      "tab_text": [
+        211,
+        218,
+        227
+      ],
+      "toolbar": [
+        64,
+        69,
+        82
+      ],
+      "toolbar_text": [
+        211,
+        218,
+        227
+      ],
+      "toolbar_button_icon": [
+        211,
+        218,
+        227
+      ],
+      "bookmark_text": [
+        211,
+        218,
+        227
+      ],
+      "omnibox_background": [
+        47,
+        52,
+        63
+      ],
+      "omnibox_text": [
+        211,
+        218,
+        227
+      ],
+      "ntp_background": [
+        56,
+        60,
+        74
+      ],
+      "ntp_text": [
+        211,
+        218,
+        227
+      ],
+      "ntp_link": [
+        127,
+        169,
+        199
+      ],
+      "ntp_header": [
+        244,
+        247,
+        250
+      ],
+      "button_background": [
+        68,
+        74,
+        88
+      ]
+    }
+  }
+}

@@ -1,0 +1,1 @@
+codex-theme-v1:{"codeThemeId":"nord","variant":"dark","theme":{"accent":"#7fa9c7","accentSource":"custom","surface":"#383C4A","ink":"#D3DAE3","contrast":60,"opaqueWindows":true,"fonts":{"ui":"Ubuntu","content":"Ubuntu","code":"Ubuntu Mono"},"semanticColors":{"diffAdded":"#73d216","diffRemoved":"#f4797e","skill":"#76c0de"}}}

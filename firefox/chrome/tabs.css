@@ -1,0 +1,71 @@
+/* Woodpile-Dark | GTK notebook, horizontal tabs */
+#TabsToolbar {
+  --tab-margin-block: 0px !important;
+  --tab-border-radius: 1px !important;
+  --tab-min-height: max(29px, 1.65em) !important;
+  --tab-padding-inline: 10px !important;
+  --tab-background-color-selected: var(--woodpile-view) !important;
+  --tab-context-line-outer-offset: 1px !important;
+  background: var(--woodpile-surface) !important;
+  box-shadow: inset 0 -1px var(--woodpile-edge) !important;
+  padding-block: 2px 0 !important;
+}
+:root[customtitlebar] #TabsToolbar {
+  background: var(--woodpile-header) !important;
+  color: var(--woodpile-title) !important;
+  box-shadow: var(--woodpile-highlight), inset 0 -1px var(--woodpile-edge) !important;
+}
+:root[customtitlebar]:-moz-window-inactive #TabsToolbar {
+  background: var(--woodpile-backdrop) !important;
+  color: var(--woodpile-muted) !important;
+  box-shadow: var(--woodpile-dim-highlight), inset 0 -1px var(--woodpile-edge) !important;
+}
+#TabsToolbar .tabbrowser-tab {
+  padding-inline: 0 !important;
+  color: var(--woodpile-tab-fg) !important;
+}
+#TabsToolbar .tab-background {
+  margin: 0 !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-bottom: 0 !important;
+  border-radius: var(--woodpile-tab-radius) !important;
+  outline-color: transparent !important;
+  box-shadow: none !important;
+}
+#TabsToolbar .tabbrowser-tab:not([pinned]) .tab-content { padding: var(--woodpile-tab-padding) !important; }
+#TabsToolbar .tabbrowser-tab:hover { color: var(--woodpile-tab-hover-fg) !important; }
+#TabsToolbar .tabbrowser-tab:hover .tab-background {
+  background: var(--woodpile-tab-hover) !important;
+  border-color: var(--woodpile-edge) !important;
+  box-shadow: inset 0 -1px var(--woodpile-edge) !important;
+}
+#TabsToolbar .tabbrowser-tab:is([selected],[multiselected]) { color: var(--woodpile-fg) !important; }
+#TabsToolbar .tabbrowser-tab:is([selected],[multiselected]) .tab-background {
+  background: var(--woodpile-view) !important;
+  border-color: var(--woodpile-edge) !important;
+  box-shadow: none !important;
+}
+#TabsToolbar .tabbrowser-tab[multiselected] .tab-background,
+#TabsToolbar #tabbrowser-tabs[tablist-has-focus] .tablist-keyboard-focus .tab-background {
+  outline: 1px solid var(--woodpile-focus) !important;
+  outline-offset: -3px !important;
+}
+#TabsToolbar .tabbrowser-tab[usercontextid] .tab-context-line {
+  border-radius: 0 !important;
+  inset-block-start: 1px !important;
+}
+#TabsToolbar .tab-close-button {
+  color: var(--woodpile-close) !important;
+  fill: currentColor !important;
+  background: transparent !important;
+  border-radius: var(--woodpile-radius) !important;
+}
+#TabsToolbar .tab-close-button:hover { color: var(--woodpile-close-hover) !important; }
+#TabsToolbar .tab-close-button:active { color: var(--woodpile-focus) !important; }
+.tab-group-label, .tab-group-label-container { border-radius: var(--woodpile-radius) !important; }
+/* Nova paints the label on the content child, independently of its parent. */
+#TabsToolbar .tab-content { color: inherit !important; }
+:root:-moz-window-inactive #TabsToolbar .tabbrowser-tab:not(:hover,[selected],[multiselected]) {
+  color: var(--woodpile-muted) !important;
+}

@@ -1,0 +1,57 @@
+@import url("gtk-main-dark.css");
+
+/* Focus contrast customization */
+window.background headerbar,
+window.background headerbar.default-decoration,
+window.background .titlebar:not(headerbar),
+window.background .titlebar.default-decoration:not(headerbar),
+window.background .csd headerbar,
+window.background .csd headerbar.default-decoration,
+window.background .csd .titlebar:not(headerbar),
+window.background .csd .titlebar.default-decoration:not(headerbar),
+window.background .maximized headerbar,
+window.background .maximized headerbar.default-decoration,
+window.background .maximized .titlebar:not(headerbar),
+window.background .maximized .titlebar.default-decoration:not(headerbar),
+window.background .maximized .csd headerbar,
+window.background .maximized .csd headerbar.default-decoration,
+window.background .maximized .csd .titlebar:not(headerbar),
+window.background .maximized .csd .titlebar.default-decoration:not(headerbar) { background-color: #2a4456; background-image: none; color: #F4F7FA; box-shadow: inset 0 1px #50748D; }
+window.background headerbar:backdrop,
+window.background headerbar.default-decoration:backdrop,
+window.background .titlebar:not(headerbar):backdrop,
+window.background .titlebar.default-decoration:not(headerbar):backdrop,
+window.background .csd headerbar:backdrop,
+window.background .csd headerbar.default-decoration:backdrop,
+window.background .csd .titlebar:not(headerbar):backdrop,
+window.background .csd .titlebar.default-decoration:not(headerbar):backdrop,
+window.background .maximized headerbar:backdrop,
+window.background .maximized headerbar.default-decoration:backdrop,
+window.background .maximized .titlebar:not(headerbar):backdrop,
+window.background .maximized .titlebar.default-decoration:not(headerbar):backdrop,
+window.background .maximized .csd headerbar:backdrop,
+window.background .maximized .csd headerbar.default-decoration:backdrop,
+window.background .maximized .csd .titlebar:not(headerbar):backdrop,
+window.background .maximized .csd .titlebar.default-decoration:not(headerbar):backdrop { background-color: #24282E; background-image: none; color: #6D7580; box-shadow: inset 0 1px #30353C; }
+window.background .titlebar .title { color: #F4F7FA; text-shadow: none; }
+window.background .titlebar:backdrop .title { color: #6D7580; text-shadow: none; }
+
+/* Explicit inactive label states and readable text selections. */
+window:backdrop headerbar label, window:backdrop .titlebar label,
+headerbar:backdrop label, .titlebar:backdrop label,
+headerbar label:backdrop, .titlebar label:backdrop,
+window:backdrop .titlebar .title, .titlebar .title:backdrop {
+ color: #6D7580; text-shadow: none;
+}
+selection, selection:focus, selection:backdrop,
+entry selection, entry selection:focus, entry selection:backdrop,
+textview text selection, textview text selection:focus, textview text selection:backdrop,
+label selection, label selection:focus, label selection:backdrop {
+ background-color: #3B5F78; color: #FFFFFF;
+}
+
+/* Muffin assigns backdrop to the title node independently of its copied ancestor path. */
+window.background .titlebar label.title:backdrop { color: #6D7580; text-shadow: none; }
+
+/* Active title bars: Erick preferred color. */
+headerbar:not(:backdrop), .titlebar:not(:backdrop), window.background .titlebar:not(:backdrop), window.background headerbar:not(:backdrop) { background-color: #2a4456; background-image: none; }

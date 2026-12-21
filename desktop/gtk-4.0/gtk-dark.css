@@ -1,0 +1,21 @@
+@import url("gtk-main-dark.css");
+
+/* Explicit inactive label states and readable text selections. */
+window:backdrop headerbar label, window:backdrop .titlebar label,
+headerbar:backdrop label, .titlebar:backdrop label,
+headerbar label:backdrop, .titlebar label:backdrop,
+window:backdrop .titlebar .title, .titlebar .title:backdrop {
+ color: #6D7580; text-shadow: none;
+}
+selection, selection:focus, selection:backdrop,
+entry selection, entry selection:focus, entry selection:backdrop,
+textview text selection, textview text selection:focus, textview text selection:backdrop,
+label selection, label selection:focus, label selection:backdrop {
+ background-color: #3B5F78; color: #FFFFFF;
+}
+
+/* Muffin assigns backdrop to the title node independently of its copied ancestor path. */
+window.background .titlebar label.title:backdrop { color: #6D7580; text-shadow: none; }
+
+/* Active title bars: Erick preferred color. */
+headerbar:not(:backdrop), .titlebar:not(:backdrop), window.background .titlebar:not(:backdrop), window.background headerbar:not(:backdrop) { background-color: #2a4456; background-image: none; }

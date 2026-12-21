@@ -1,0 +1,44 @@
+/* Woodpile-Dark | Firefox Settings, generated from settings.in and GTK 3 */
+@-moz-document url("about:preferences"), url-prefix("about:preferences#"), url("about:settings"), url-prefix("about:settings#") {
+  :root {
+    color-scheme: dark !important;
+    --background-color-canvas: $surface !important;
+    --background-color-box: $view !important;
+    --text-color: $fg !important;
+    --button-background-color: $button !important;
+    --button-background-color-hover: $hover !important;
+    --button-background-color-active: $selected !important;
+    --button-background-color-primary: $selected !important;
+    --button-text-color-primary: $on_selected !important;
+    --button-border-radius: $radius !important;
+    --button-border-color: $edge !important;
+    --input-border-radius: $radius !important;
+    --input-search-border-radius: $radius !important;
+    --input-background-color: $entry !important;
+    --input-border-color: $edge !important;
+    --focus-outline-color: $focus !important;
+    --toggle-background-color-pressed: $selected !important;
+    --checkbox-size: 16px !important;
+    accent-color: $selected !important;
+  }
+  :is(:root, moz-page-nav, moz-page-nav-button, #categories, #categories > *, moz-card, setting-group, moz-button) {
+    --page-nav-button-border-radius: $radius !important;
+    --page-nav-button-border-radius-focused: $radius !important;
+    --page-nav-button-padding: 6px 10px !important;
+    --card-border-radius: $radius !important;
+    --button-border-radius: $radius !important;
+    --border-radius-large: $radius !important;
+    --border-radius-xlarge: $radius !important;
+  }
+  #categories > .category { border-radius: $radius !important; }
+  #searchInput, input:is([type="text"],[type="search"],[type="number"],[type="password"]) {
+    border-radius: $radius !important;
+    color: $fg !important;
+    background-color: $entry !important;
+    border: 1px solid $edge !important;
+  }
+  #searchInput:focus-within, input:is([type="text"],[type="search"],[type="number"],[type="password"]):focus {
+    outline: 1px solid $focus !important;
+    outline-offset: -2px !important;
+  }
+}
